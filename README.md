@@ -1,4 +1,62 @@
-# human-social-menu
+# Human QR · Café ordering and service
+
+A guest scans a table's QR code, places an order and follows its progress. The cashier confirms the order, the waiter delivers it and the cashier records payment. The application keeps those responsibilities separate so a delivery can be completed while its bill is still open.
+
+[Local setup](#local-setup) · [Walkthrough](#walkthrough) · [Türkçe](#turkce) · [Kurulum rehberi](KURULUM.md)
+
+## How the application works
+
+| Component | Responsibility |
+| --- | --- |
+| Laravel and SQLite | Store menu items, table orders and payments during local development |
+| Queue worker | Process background jobs |
+| Laravel Reverb | Broadcast live updates to connected screens |
+| Vite | Serve frontend assets during development |
+
+The [web routes](routes/web.php) connect the menu, table and staff screens. The [seeder](database/seeders/HumanSeeder.php) supplies sample menu data. A normal seed creates no staff accounts.
+
+## Local setup
+
+Use PHP 8.3 or a compatible newer PHP 8 release, Composer, Node.js, npm and the PHP SQLite extension. Start in a fresh checkout with a dedicated local database. The following commands use Bash.
+
+```bash
+composer install
+npm ci
+cp -n .env.example .env
+php artisan key:generate
+touch database/database.sqlite
+```
+
+Before running migrations, check the local `.env` file.
+
+- Set `APP_ENV=local` and `DB_CONNECTION=sqlite`. Leave `DB_DATABASE` empty to use `database/database.sqlite`.
+- Generate a local Reverb secret with `php -r 'echo bin2hex(random_bytes(32)), PHP_EOL;'` and set `REVERB_APP_SECRET` to its output.
+- For the staff walkthrough, set `LOCAL_DEMO_PASSWORD` to a unique local password of at least 12 characters before seeding. Leave it unset to skip account creation. Keep both values out of Git.
+
+```bash
+php artisan migrate --seed
+php artisan storage:link
+composer run dev
+```
+
+The [Composer script](composer.json) starts the app on port 8080, a queue listener, Reverb and Vite. The local template assigns port 8081 to Reverb.
+
+## Walkthrough
+
+1. Open the [menu](http://127.0.0.1:8080/menu) to browse sample items. Use a table-specific QR link to place a test order.
+2. Open the [staff login](http://127.0.0.1:8080/admin/giris) in a separate browser profile. With demo seeding enabled, use `cashier@example.invalid` to confirm the order and mark it ready.
+3. Use `waiter@example.invalid` to complete the delivery. Check that the cashier can still see the unpaid order.
+4. Record a partial payment and then the remaining balance. The order should close only after the full amount is covered.
+
+The optional administrator account is `admin@example.invalid`. Seeding again leaves existing account passwords unchanged. The local POS driver is disabled. Cash and manual card entries are test records and do not charge a card.
+
+## Checks
+
+Run `php artisan test` against a separate test database and `npm run build` to compile frontend assets. If the menu loads but live updates stop, check the queue worker, the Reverb process and the WebSocket port in `.env`.
+
+<a id="turkce"></a>
+
+## Türkçe
 
 ## Proje açıklaması
 
@@ -83,9 +141,10 @@ Komutları Windows PowerShell üzerinden çalıştırıyorum:
 ```powershell
 composer install
 npm install
-Copy-Item .env.example .env
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+# .env içinde REVERB_APP_SECRET için benzersiz bir yerel değer tanımlayın.
 php artisan key:generate
-New-Item database/database.sqlite -ItemType File -Force
+if (-not (Test-Path database/database.sqlite)) { New-Item database/database.sqlite -ItemType File }
 php artisan migrate --seed
 php artisan storage:link
 composer run dev
@@ -115,7 +174,7 @@ DB_DATABASE=
 SQLite dosyasını oluşturmak için:
 
 ```powershell
-New-Item database/database.sqlite -ItemType File -Force
+if (-not (Test-Path database/database.sqlite)) { New-Item database/database.sqlite -ItemType File }
 php artisan migrate --seed
 ```
 
@@ -172,7 +231,7 @@ npm run build
 SQLite dosyası yoksa oluştur:
 
 ```powershell
-New-Item database/database.sqlite -ItemType File -Force
+if (-not (Test-Path database/database.sqlite)) { New-Item database/database.sqlite -ItemType File }
 php artisan migrate --seed
 ```
 
