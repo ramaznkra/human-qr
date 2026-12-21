@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Human QR Menü — ilk kurulum (GitHub clone sonrası)
 # Kullanım:
-#   cd /www/wwwroot/humansocialpeople.com
+#   cd /www/wwwroot/menu.example.com
 #   cp .env.production.example .env && nano .env
 #   bash deploy/install-production.sh
 
@@ -32,8 +32,8 @@ if [[ ! -f "$ENV_FILE" ]]; then
     fi
 fi
 
-if grep -q '^DB_PASSWORD=DEGISTIRIN' "$ENV_FILE" 2>/dev/null; then
-    echo "HATA: .env içinde DB_PASSWORD hâlâ DEGISTIRIN. nano .env ile güncelleyin."
+if grep -qE '^DB_(DATABASE|USERNAME|PASSWORD)=(DEGISTIRIN)?$' "$ENV_FILE" 2>/dev/null; then
+    echo "HATA: .env içinde veritabanı adı, kullanıcı veya parola eksik. nano .env ile güncelleyin."
     exit 1
 fi
 
@@ -43,7 +43,7 @@ if grep -qE '^DB_HOST=(localhost|LOCALHOST)' "$ENV_FILE" 2>/dev/null; then
     sed -i 's|^DB_HOST=.*|DB_HOST=127.0.0.1|' "$ENV_FILE"
 fi
 
-if grep -q '^APP_URL=https://humansocialpeople.com' "$ENV_FILE" && [[ "${SKIP_URL_CHECK:-0}" != "1" ]]; then
+if grep -q '^APP_URL=https://menu.example.com' "$ENV_FILE" && [[ "${SKIP_URL_CHECK:-0}" != "1" ]]; then
     echo "NOT: APP_URL varsayılan. Kendi domaininizi .env'de doğruladınız mı?"
 fi
 
@@ -132,7 +132,7 @@ else
 fi
 
 # ── Veritabanı ──
-echo "==> migrate + seed (ilk admin/kasa/garson kullanıcıları)..."
+echo "==> migrate + seed (örnek menü, kullanıcı yok)..."
 php artisan migrate --force --seed
 
 echo "==> storage:link..."
@@ -166,5 +166,5 @@ echo "  3. Nginx location /app (SSL sonrası) — deploy/guzel-hosting/nginx-web
 echo "  4. Admin şifrelerini değiştirin: /admin/giris"
 echo "  5. Test: curl -sI \$(grep ^APP_URL= .env | cut -d= -f2)/up"
 echo ""
-echo "Varsayılan giriş (seed): admin@human.com / human2026"
+echo "Kurulum varsayılan kullanıcı oluşturmaz. Yetkili hesapları ayrıca oluşturun."
 echo ""
