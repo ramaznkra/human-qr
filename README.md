@@ -208,3 +208,7 @@ npm install
 ## Geliştirme notları
 
 Bu proje local geliştirme için hazırlanmış bir kafe otomasyonu çalışmasıdır. Öncelik QR menü, kasa ve garson operasyonunun stabil ilerlemesidir. Daha sonra gerçek POS entegrasyonu, audit log, iade/iptal ve raporlama gibi alanlar geliştirilebilir.
+
+## Yerel deneme hesapları
+
+Varsayılan kurulum kullanıcı oluşturmaz. Yalnızca boş bir yerel geliştirme veritabanında deneme hesapları için `APP_ENV=local` ayarını kullanın. Git'e eklenmeyen `.env` dosyasında `LOCAL_DEMO_PASSWORD` değerine en az 12 karakterlik benzersiz bir deneme parolası verin ve `php artisan db:seed` çalıştırın. Hesaplar `admin@example.invalid`, `waiter@example.invalid` ve `cashier@example.invalid` adresleriyle oluşturulur. Mevcut hesapların parolaları değişmez. Üretimde bu ayarı tanımlamayın.
