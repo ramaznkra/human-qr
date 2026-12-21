@@ -31,54 +31,40 @@ class HumanSeeder extends Seeder
         );
 
         CurrentRestaurant::run($restaurant, function () use ($restaurant) {
-            User::updateOrCreate(
-                ['email' => 'admin@human.com'],
-                [
-                    'name' => 'Human Admin',
-                    'password' => Hash::make('human2026'),
-                    'role' => User::ROLE_ADMIN,
-                    'restaurant_id' => $restaurant->id,
-                ]
-            );
-
-            User::updateOrCreate(
-                ['email' => 'garson@human.com'],
-                [
-                    'name' => 'Garson',
-                    'password' => Hash::make('human2026'),
-                    'role' => User::ROLE_WAITER,
-                    'restaurant_id' => $restaurant->id,
-                ]
-            );
-
-            User::updateOrCreate(
-                ['email' => 'kasa@human.com'],
-                [
-                    'name' => 'Kasa',
-                    'password' => Hash::make('human2026'),
-                    'role' => User::ROLE_CASHIER,
-                    'restaurant_id' => $restaurant->id,
-                ]
-            );
+            // Optional local demo accounts. Never provision accounts on a normal seed.
+            $demoPassword = env('LOCAL_DEMO_PASSWORD');
+            if (app()->environment('local') && is_string($demoPassword) && strlen($demoPassword) >= 12) {
+                foreach (['admin' => User::ROLE_ADMIN, 'waiter' => User::ROLE_WAITER, 'cashier' => User::ROLE_CASHIER] as $label => $role) {
+                    User::firstOrCreate(
+                        ['email' => $label.'@example.invalid'],
+                        [
+                            'name' => 'Demo '.ucfirst($label),
+                            'password' => Hash::make($demoPassword),
+                            'role' => $role,
+                            'restaurant_id' => $restaurant->id,
+                        ]
+                    );
+                }
+            }
 
             $defaults = [
                 'venue_name' => 'Human Cafe',
                 'venue_slogan' => 'Human Social People',
                 'brand_mark' => 'Human Cafe',
                 'venue_tagline' => 'Human Social People',
-                'venue_phone' => '+90 555 000 00 00',
-                'venue_address' => 'İstanbul',
+                'venue_phone' => '',
+                'venue_address' => '',
                 'currency' => '₺',
                 'order_enabled' => '1',
                 'display_interval' => '10',
                 'daily_motto' => 'İyi insanlar, iyi sohbetler.',
-                'wifi_password' => 'HumanSocial2026',
+                'wifi_password' => '',
                 'show_motto_banner' => '1',
-                'show_wifi_banner' => '1',
-                'spotify_url' => 'https://open.spotify.com/playlist/37i9dQZF1DX0XUsuxWHRQd',
-                'spotify_title' => 'HSP Vibes',
-                'instagram_url' => 'https://www.instagram.com/ramaznkra/',
-                'instagram_handle' => '@ramaznkra',
+                'show_wifi_banner' => '0',
+                'spotify_url' => '',
+                'spotify_title' => '',
+                'instagram_url' => '',
+                'instagram_handle' => '',
             ];
             foreach ($defaults as $key => $value) {
                 Setting::set($key, $value);
