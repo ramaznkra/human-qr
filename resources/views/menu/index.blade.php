@@ -6,7 +6,7 @@
 @php
     $spotifyUrl = trim($settings['spotify_url'] ?? '');
     $instagramUrl = trim($settings['instagram_url'] ?? '');
-    $instagramHandle = $settings['instagram_handle'] ?? '@ramaznkra';
+    $instagramHandle = $settings['instagram_handle'] ?? '';
     $orderOn = ($settings['order_enabled'] ?? '1') === '1';
     $socialWidgetsGrid = true;
     $scrollPad = 'menu-scroll-pad';
