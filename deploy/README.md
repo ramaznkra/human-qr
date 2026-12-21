@@ -21,8 +21,8 @@
 
 ```bash
 cd /www/wwwroot
-git clone https://github.com/KULLANICI/human-qr-menu.git humansocialpeople.com
-cd humansocialpeople.com
+git clone https://github.com/KULLANICI/human-qr-menu.git menu.example.com
+cd menu.example.com
 
 cp .env.production.example .env
 nano .env   # DB_PASSWORD, APP_URL, REVERB_HOST
@@ -34,7 +34,7 @@ bash deploy/install-production.sh
 ## Güncelleme
 
 ```bash
-cd /www/wwwroot/humansocialpeople.com
+cd /www/wwwroot/menu.example.com
 bash deploy/update-production.sh
 ```
 
