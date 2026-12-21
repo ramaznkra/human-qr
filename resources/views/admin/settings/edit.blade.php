@@ -59,7 +59,7 @@
             <div class="space-y-3">
                 <div>
                     <label class="form-label">Wi-Fi Şifresi</label>
-                    <input type="text" name="wifi_password" value="{{ $settings['wifi_password'] ?? '' }}" class="form-input" placeholder="HumanSocial2026" autocomplete="off">
+                    <input type="text" name="wifi_password" value="{{ $settings['wifi_password'] ?? '' }}" class="form-input" placeholder="" autocomplete="off">
                 </div>
                 <label class="admin-form-check">
                     <input type="hidden" name="show_wifi_banner" value="0">
@@ -96,7 +96,7 @@
                 </div>
                 <div class="sm:col-span-2">
                     <label class="form-label">Instagram Etiketi (menüde görünen)</label>
-                    <input type="text" name="instagram_handle" value="{{ $settings['instagram_handle'] ?? '@ramaznkra' }}" class="form-input" placeholder="@ramaznkra">
+                    <input type="text" name="instagram_handle" value="{{ $settings['instagram_handle'] ?? '' }}" class="form-input" placeholder="">
                 </div>
             </div>
         </div>
