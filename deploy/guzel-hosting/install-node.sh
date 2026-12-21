@@ -21,7 +21,7 @@ npm -v
 
 echo ""
 echo "Tamam. Proje klasöründe:"
-echo "  cd /www/wwwroot/humansocialpeople.com"
+echo "  cd /www/wwwroot/menu.example.com"
 echo "  npm ci --ignore-scripts || npm install --ignore-scripts"
 echo "  npm run build"
 echo ""
