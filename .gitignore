@@ -42,3 +42,24 @@ Homestead.json
 Homestead.yaml
 npm-debug.log
 yarn-error.log
+
+# Keep local data, backups and private settings out of Git
+.env.*
+!.env.example
+!.env.production.example
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sql
+*.sql.gz
+*.bak
+*.pem
+*.key
+/storage/app/**
+!/storage/app/**/
+!/storage/app/**/.gitignore
+/storage/logs/*
+!/storage/logs/.gitignore
+/storage/framework/sessions/*
+!/storage/framework/sessions/.gitignore
+/public/uploads/
